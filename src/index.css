@@ -1,0 +1,113 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ───────── Design tokens (Material-3 inspired roles) ───────── */
+:root {
+  --app: #f6f6fb;
+  --surface: #ffffff;
+  --surface2: #eceef7;
+  --ink: #1a1b22;
+  --muted: #5f6272;
+  --line: #d9dbe6;
+  --primary: #4f46e5;
+  --on-primary: #ffffff;
+  --primary-container: #e2e0ff;
+  --on-primary-container: #1b1366;
+  --danger: #c62828;
+  --danger-container: #fde6e6;
+  --grid: #d8dbe6;
+  --head: #eef0f8;
+  --sysbg: #f0f3fa;
+  --shadow: 0 1px 2px rgb(20 20 40 / 0.06), 0 4px 16px rgb(20 20 40 / 0.06);
+}
+
+.dark {
+  --app: #0f1016;
+  --surface: #181a22;
+  --surface2: #23252f;
+  --ink: #e9e9f1;
+  --muted: #a1a4b6;
+  --line: #34374a;
+  --primary: #a8a5ff;
+  --on-primary: #1b1366;
+  --primary-container: #38367e;
+  --on-primary-container: #e2e0ff;
+  --danger: #ff8a80;
+  --danger-container: #4a1f1f;
+  --grid: #2f3243;
+  --head: #1f212c;
+  --sysbg: #1c202b;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.4), 0 4px 16px rgb(0 0 0 / 0.3);
+}
+
+/* Accent palettes (stand-in for Android dynamic color) */
+[data-accent="teal"] { --primary: #0f766e; --primary-container: #cdf3ee; --on-primary-container: #00302c; }
+[data-accent="teal"].dark { --primary: #5eead4; --on-primary: #00302c; --primary-container: #0f4d47; --on-primary-container: #cdf3ee; }
+[data-accent="rose"] { --primary: #be185d; --primary-container: #ffe0ec; --on-primary-container: #4a0725; }
+[data-accent="rose"].dark { --primary: #f9a8d4; --on-primary: #4a0725; --primary-container: #6b1440; --on-primary-container: #ffe0ec; }
+[data-accent="amber"] { --primary: #b45309; --primary-container: #ffeccb; --on-primary-container: #3d2000; }
+[data-accent="amber"].dark { --primary: #fcd34d; --on-primary: #3d2000; --primary-container: #6a4208; --on-primary-container: #ffeccb; }
+[data-accent="green"] { --primary: #15803d; --primary-container: #d3f5dc; --on-primary-container: #05290f; }
+[data-accent="green"].dark { --primary: #86efac; --on-primary: #05290f; --primary-container: #14532d; --on-primary-container: #d3f5dc; }
+
+@theme inline {
+  --font-sans: "Inter", "Cairo", ui-sans-serif, system-ui, sans-serif;
+  --color-app: var(--app);
+  --color-surface: var(--surface);
+  --color-surface2: var(--surface2);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-primary: var(--primary);
+  --color-on-primary: var(--on-primary);
+  --color-pc: var(--primary-container);
+  --color-on-pc: var(--on-primary-container);
+  --color-danger: var(--danger);
+  --color-danger-container: var(--danger-container);
+  --color-grid: var(--grid);
+  --color-head: var(--head);
+  --color-sysbg: var(--sysbg);
+}
+
+html, body, #root { height: 100%; }
+html { color-scheme: light; }
+html.dark { color-scheme: dark; }
+body {
+  margin: 0;
+  background: var(--app);
+  color: var(--ink);
+  font-family: "Inter", "Cairo", ui-sans-serif, system-ui, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none;
+}
+
+button { font-family: inherit; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+
+/* Grid: no accidental text selection / callouts while long-pressing */
+.grid-surface {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.elev { box-shadow: var(--shadow); }
+
+/* Thin, unobtrusive scrollbars */
+.thin-scroll { scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+
+@keyframes pop-in { from { opacity: 0; transform: scale(0.94) translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes sheet-in { from { transform: translateY(100%); } to { transform: none; } }
+@keyframes snack-in { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+@keyframes card-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.anim-pop { animation: pop-in 0.18s ease-out; }
+.anim-fade { animation: fade-in 0.18s ease-out; }
+.anim-sheet { animation: sheet-in 0.22s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.anim-snack { animation: snack-in 0.2s ease-out; }
+.anim-card { animation: card-in 0.3s ease-out both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-pop, .anim-fade, .anim-sheet, .anim-snack, .anim-card { animation: none; }
+}
